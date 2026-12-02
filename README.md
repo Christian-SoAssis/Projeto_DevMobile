@@ -4,7 +4,6 @@
 [![React Native](https://img.shields.io/badge/React%20Native-0.88-blue?style=flat-square)](https://reactnative.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-~5.9-blue?style=flat-square)](https://www.typescriptlang.org)
 [![Supabase](https://img.shields.io/badge/Supabase-Auth%2FPostgreSQL%2FStorage-green?style=flat-square)](https://supabase.com)
-[![Licença](https://img.shields.io/badge/Licença-MIT-lightgrey?style=flat-square)](LICENSE)
 
 Aplicativo mobile para conectar pessoas interessadas em adotar cães e gatos a animais disponíveis para adoção, com foco em experiência offline-first, geolocalização e moderação de anúncios.
 
@@ -171,12 +170,6 @@ O Enlace adota uma abordagem **offline-first**:
 ## 🧪 Testes
 
 O projeto utiliza **Jest** com `@testing-library/react-native`. Os testes estão localizados em `src/__tests__/`.
-
----
-
-## 📄 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
 
 ---
 

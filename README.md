@@ -37,18 +37,18 @@ O app funciona **offline-first**: dados são persistidos localmente em SQLite e 
 
 ## ✨ Funcionalidades principais
 
-- [x] Cadastro e login de usuário (usuário comum e admin)
-- [x] Criação de anúncios de animais para adoção (até 4 fotos por anúncio)
-- [x] Upload de fotos para o Supabase Storage (bucket `animal-photos`)
-- [x] Listagem de animais disponíveis com filtros por espécie, porte e interesses
-- [x] Mapa com animais próximos (raio de até ~10 km) usando geolocalização
-- [x] Favoritar e desfavoritar animais
-- [x] Envio de manifestação de interesse na adoção com fluxo de 4 etapas
-- [x] Perfil do usuário com bio, interesses e avatar
-- [x] Moderação de anúncios (ocultar/exibir) com tombstones para sincronização delta
-- [x] Abordagem offline-first (SQLite local + sincronização com Supabase)
-- [x] Compartilhamento de anúncios (expo-sharing)
-- [x] Geração de PDF de anúncios (expo-print)
+- Cadastro e login de usuário (usuário comum e admin)
+- Criação de anúncios de animais para adoção (até 4 fotos por anúncio)
+- Upload de fotos para o Supabase Storage (bucket `animal-photos`)
+- Listagem de animais disponíveis com filtros por espécie, porte e interesses
+- Mapa com animais próximos (raio de até ~10 km) usando geolocalização
+- Favoritar e desfavoritar animais
+- Envio de manifestação de interesse na adoção com fluxo de 4 etapas
+- Perfil do usuário com bio, interesses e avatar
+- Moderação de anúncios (ocultar/exibir) com tombstones para sincronização delta
+- Abordagem offline-first (SQLite local + sincronização com Supabase)
+- Compartilhamento de anúncios (expo-sharing)
+- Geração de PDF de anúncios (expo-print)
 
 ---
 
@@ -56,14 +56,14 @@ O app funciona **offline-first**: dados são persistidos localmente em SQLite e 
 
 | Camada | Tecnologia |
 |---|---|
-| Framework | [Expo SDK ~58](https://expo.dev) |
-| Mobile | [React Native 0.88.1](https://reactnative.dev) |
-| Linguagem | [TypeScript ~5.9](https://www.typescriptlang.org) |
-| Navegação | [expo-router](https://docs.expo.dev/router/) (rotas baseadas em arquivo, typed routes) |
-| Backend | [Supabase](https://supabase.com) (Auth, PostgreSQL, Row Level Security, Storage) |
-| Banco local | [expo-sqlite](https://docs.expo.dev/versions/latest/sdk/sqlite/) |
-| Armazenamento seguro | [expo-secure-store](https://docs.expo.dev/versions/latest/sdk/securestore/) |
-| Mapas e localização | [react-native-maps](https://github.com/react-native-maps/react-native-maps) + [expo-location](https://docs.expo.dev/versions/latest/sdk/location/) |
+| Framework | Expo SDK ~58 |
+| Mobile | React Native 0.88.1 |
+| Linguagem | TypeScript ~5.9 |
+| Navegação | expo-router (rotas baseadas em arquivo, typed routes) |
+| Backend | Supabase (Auth, PostgreSQL, Row Level Security, Storage) |
+| Banco local | expo-sqlite |
+| Armazenamento seguro | expo-secure-store |
+| Mapas e localização | react-native-maps + expo-location |
 | Mídia | expo-image-picker, expo-camera, expo-print, expo-sharing |
 | Conectividade | @react-native-community/netinfo |
 | Testes | Jest + @testing-library/react-native |
@@ -99,110 +99,6 @@ enlace-rede-adocao/
 
 ---
 
-## 🚀 Pré-requisitos
-
-Antes de começar, certifique-se de ter instalado:
-
-- [Node.js](https://nodejs.org/) (v18 ou superior recomendado)
-- [npm](https://www.npmjs.com/) ou [yarn](https://yarnpkg.com/)
-- [Expo CLI](https://docs.expo.dev/workflow/expo-cli/) (`npx expo --version`)
-- Um dispositivo físico ou emulador Android / simulador iOS
-- Conta no [Supabase](https://supabase.com)
-- Chave da [Google Maps API](https://console.cloud.google.com/) (para mapas)
-
----
-
-## 📦 Instalação e configuração
-
-### 1. Clone o repositório
-
-```bash
-git clone https://github.com/seu-usuario/enlace-rede-adocao.git
-cd enlace-rede-adocao
-```
-
-### 2. Instale as dependências
-
-```bash
-npm install
-# ou
-yarn install
-```
-
-### 3. Configure as variáveis de ambiente
-
-Copie o arquivo de exemplo:
-
-```bash
-cp .env.example .env
-```
-
-Edite o `.env` com seus valores:
-
-```env
-EXPO_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
-EXPO_PUBLIC_SUPABASE_ANON_KEY=sua-chave-publica-anon
-```
-
-### 4. Configure o Supabase
-
-Crie um projeto no [Supabase](https://supabase.com) e execute o script de inicialização no editor SQL:
-
-```sql
--- supabase/init.sql
-```
-
-O script cria:
-- Tabelas: `users`, `animals`, `animal_photos`, `animal_tombstones`, `favorites`, `adoption_interests`
-- Triggers de `updated_at` e sincronização de tombstones
-- Políticas de Row Level Security (RLS) em todas as tabelas
-- Bucket de Storage `animal-photos` (5 MB, apenas WebP)
-
-### 5. Configure a Google Maps API
-
-No `app.json`, substitua o valor placeholder:
-
-```json
-"googleMapsApiKey": "SUA_CHAVE_GOOGLE_MAPS_AQUI"
-```
-
-Também adicione a chave ao seu projeto no [Google Cloud Console](https://console.cloud.google.com/) e ative as APIs:
-- Maps SDK for Android
-- Maps SDK for iOS
-- Places API (opcional)
-
-### 6. Rode o projeto
-
-```bash
-# Inicia o servidor de desenvolvimento
-npm start
-
-# Android
-npm run android
-
-# iOS (apenas macOS)
-npm run ios
-
-# Web
-npm run web
-
-# Tunelamento (útil para testar em dispositivos físicos fora da mesma rede)
-npm run tunnel
-```
-
----
-
-## 🔐 Variáveis de ambiente
-
-| Variável | Descrição | Exemplo |
-|---|---|---|
-| `EXPO_PUBLIC_SUPABASE_URL` | URL do projeto Supabase | `https://abc123.supabase.co` |
-| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | Chave pública anônima do Supabase | `eyJhbGciOiJIUzI1NiIs...` |
-
-> ⚠️ Nunca commite o arquivo `.env` real. Use apenas o `.env.example` no versionamento.
-
----
-
 ## 🗺️ Rotas de navegação (expo-router)
 
 O app usa **expo-router** com rotas baseadas em arquivo e `typedRoutes` habilitados:
@@ -218,9 +114,9 @@ O `_layout.tsx` raiz envolve a aplicação com `RepositoriesProvider`, `AuthProv
 
 ---
 
-## 🧱 Banco de dados e Supabase
+## 🗄️ Banco de dados e Supabase
 
-O arquivo `supabase/init.sql` é idempotente e define:
+O arquivo `supabase/init.sql` define o schema idempotente do projeto:
 
 ### Tabelas principais
 
@@ -235,9 +131,9 @@ O arquivo `supabase/init.sql` é idempotente e define:
 
 ### Segurança
 
-- **RLS habilitado** em todas as tabelas públicas.
+- **Row Level Security (RLS)** habilitado em todas as tabelas públicas.
 - Políticas granulares de select, insert, update e delete por dono/administrador.
-- Bucket `animal-photos` com upload restrito ao dono da pasta (UID do usuário).
+- Bucket `animal-photos` no Supabase Storage com upload restrito ao dono da pasta (UID do usuário).
 
 ---
 
@@ -247,79 +143,34 @@ O Enlace adota uma abordagem **offline-first**:
 
 1. **Leitura:** dados são lidos primeiro do SQLite local.
 2. **Escrita:** alterações são salvas localmente e enfileiradas para sincronização.
-3. **Sincronização:** o módulo `AutoSync` (`src/adapters/sync`) envia as alterações pendentes para o Supabase quando a conexão retorna (monitorado via `netinfo`).
+3. **Sincronização:** o módulo `AutoSync` envia as alterações pendentes para o Supabase quando a conexão retorna (monitorado via `netinfo`).
 4. **Tombstones:** exclusões e ocultações de anúncios são propagadas via tabela `animal_tombstones` para evitar dados órfãos nos dispositivos offline.
 
 ---
 
-## 🗺️ Mapas e localização
+## 📍 Mapas e localização
 
 - `react-native-maps` para exibição de animais no mapa.
-- `expo-location` para obter a localização aproximada do usuário.
+- `expo-location` para obtenção da localização aproximada do usuário.
 - Raio de busca padrão: até **10 km**.
-- Permissões configuradas no `app.json` para iOS (`NSLocationWhenInUseUsageDescription`) e Android (`ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION`).
 - A localização é usada para preencher bairro/cidade do anúncio e filtrar animais próximos.
 
 ---
 
 ## 📸 Mídia e permissões
 
-| Recurso | Biblioteca | Permissão |
-|---|---|---|
-| Selecionar foto da galeria | expo-image-picker | `NSPhotoLibraryUsageDescription` / `READ_MEDIA_IMAGES` |
-| Tirar foto com câmera | expo-camera | `NSCameraUsageDescription` / `CAMERA` |
-| Compartilhar anúncio | expo-sharing | — |
-| Gerar PDF do anúncio | expo-print | — |
-
-As mensagens de permissão estão personalizadas no `app.json` e nos plugins do Expo.
+| Recurso | Biblioteca |
+|---|---|
+| Selecionar foto da galeria | expo-image-picker |
+| Tirar foto com câmera | expo-camera |
+| Compartilhar anúncio | expo-sharing |
+| Gerar PDF do anúncio | expo-print |
 
 ---
 
 ## 🧪 Testes
 
-O projeto usa **Jest** com `@testing-library/react-native`.
-
-```bash
-# Rodar todos os testes
-npm test
-
-# Verificar tipos TypeScript
-npm run typecheck
-```
-
-Os testes ficam em `src/__tests__/`.
-
----
-
-## 📜 Scripts disponíveis
-
-| Script | Descrição |
-|---|---|
-| `npm start` | Inicia o servidor de desenvolvimento Expo |
-| `npm run android` | Abre no Android |
-| `npm run ios` | Abre no iOS (macOS) |
-| `npm run web` | Abre no navegador |
-| `npm run tunnel` | Inicia em modo túnel (offline, com limpeza de cache) |
-| `npm test` | Executa os testes com Jest |
-| `npm run typecheck` | Verifica tipos TypeScript (`tsc --noEmit`) |
-
----
-
-## 🤝 Contribuição
-
-Contribuições são bem-vindas! Para contribuir:
-
-1. Faça um fork do repositório.
-2. Crie uma branch para sua feature: `git checkout -b feature/minha-feature`
-3. Commit suas mudanças: `git commit -m 'feat: adiciona minha feature'`
-4. Push para a branch: `git push origin feature/minha-feature`
-5. Abra um Pull Request.
-
-Ao abrir um issue ou PR, descreva claramente:
-- O problema ou proposta
-- Passos para reproduzir (se for bug)
-- Screenshots (se for UI)
-- Qualquer alteração no banco de dados ou variáveis de ambiente
+O projeto utiliza **Jest** com `@testing-library/react-native`. Os testes estão localizados em `src/__tests__/`.
 
 ---
 
@@ -335,7 +186,3 @@ Desenvolvido como projeto da disciplina de **Desenvolvimento Mobile (DevMobile)*
 
 - Stack: Expo, React Native, TypeScript, Supabase
 - Documentação adicional: pasta `docs/`
-
----
-
-> 💡 Dica: se for usar este README em um repositório público, lembre-se de adicionar um arquivo `LICENSE` e substituir os placeholders de URLs e chaves pelos seus próprios valores antes de commitar.
